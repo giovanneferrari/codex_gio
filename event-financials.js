@@ -1,4 +1,6 @@
 const closingNumbers=document.querySelector('.event-closing-numbers');
+const closingGuestsInput=$('#eventClosingForm [name="actualGuests"]');closingGuestsInput?.closest('label')?.insertAdjacentHTML('beforeend','<small id="eventClosingGuestsHelp">O total confirmado será sugerido e pode ser ajustado.</small>');
+const openEventClosingWorkshopBase=openEventClosing;openEventClosing=function(eventId){openEventClosingWorkshopBase(eventId);const event=EVENTS.find(item=>item.id===eventId),guests=Number(event?.expected_guests||0);$('#eventClosingGuestsHelp').textContent=`${guests} confirmado${guests===1?'':'s'} na lista · ajuste se necessário.`};
 closingNumbers?.insertAdjacentHTML('beforeend','<article><small>INSUMOS CONSUMIDOS</small><strong id="eventConsumptionSummary">R$ 0,00</strong></article><article><small>DESPESAS</small><strong id="eventExpensesSummary">R$ 0,00</strong></article><article class="event-profit-card"><small>LUCRO ESTIMADO</small><strong id="eventProfitSummary">R$ 0,00</strong></article>');
 const manualCostInput=$('#eventClosingForm [name="manualCost"]');
 if(manualCostInput)manualCostInput.closest('label').hidden=true;

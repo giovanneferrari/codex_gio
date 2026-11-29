@@ -1,0 +1,6 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const sql=fs.readFileSync('supabase/migrations/20261129120000_workshop_financial_sync.sql','utf8'),js=fs.readFileSync('event-financials.js','utf8');
+test('agenda reconhece workshop por pessoa e usa inscrições confirmadas',()=>{assert.match(sql,/add column if not exists workshop_id/);assert.match(sql,/billing_model='per_person'/);assert.match(sql,/where workshop_id=new\.workshop_id and confirmed=true/)});
+test('excluir ou cancelar inscrição sincroniza agenda e operação',()=>{assert.match(sql,/after insert or update or delete on public\.workshop_registrations/);assert.match(sql,/expected_guests=confirmed_count/);assert.match(sql,/contracted_quantity=confirmed_count/)});
+test('fechamento sugere confirmados mas continua ajustável',()=>{assert.match(js,/confirmado.*ajuste se necessário/);assert.match(js,/event\?\.expected_guests/);assert.match(js,/name="actualGuests"/);assert.match(sql,/operation\.status='active'/)});
+test('reconciliação única corrige o fechamento existente sem sobrescrever os próximos',()=>{assert.match(sql,/Correção única: ajusta apenas o fechamento mais recente/);assert.match(sql,/update public\.financial_entries entry set amount=operation\.manual_revenue/);assert.match(sql,/operation\.status='closed'/)});

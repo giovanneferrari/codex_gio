@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const html=fs.readFileSync('pesquisa/index.html','utf8'),js=fs.readFileSync('pesquisa/survey.js','utf8'),sql=fs.readFileSync('supabase/migrations/20261128100000_workshop_feedback.sql','utf8'),workflow=fs.readFileSync('.github/workflows/deploy-pages.yml','utf8');
+test('pesquisa pública contém as seis perguntas solicitadas',()=>{for(const number of ['01','02','03','04','05','06'])assert.match(html,new RegExp(`<b>${number}<\\/b>`));assert.match(html,/A pesquisa é anônima/)});
+test('respostas ficam vinculadas apenas à edição, sem identificar o participante',()=>{assert.match(sql,/references public\.workshops/);assert.doesNotMatch(sql,/respondent|full_name|email|phone|whatsapp/i);assert.doesNotMatch(js,/localStorage|sessionStorage|cookie|randomUUID/i)});
+test('link curto identifica a edição atual e é publicado',()=>{assert.match(sql,/get_current_workshop_survey/);assert.match(js,/get_current_workshop_survey/);assert.match(workflow,/cp -R pesquisa _site\/pesquisa/)});

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3efdf">
+  <title>Pesquisa pós-workshop | RITO</title><meta name="description" content="Conte para a RITO como foi sua experiência no workshop.">
+  <link rel="icon" href="../assets/icons/favicon-64.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header><img src="../assets/rito-logo-transparent.png" alt="RITO"><span>PESQUISA PÓS-WORKSHOP</span></header>
+  <main>
+    <section class="intro"><span>QUEREMOS OUVIR VOCÊ ☕️</span><h1>Sua experiência ajuda a construir os <em>próximos encontros.</em></h1><p>Sua opinião sincera vai nos ajudar a entender o que funcionou e a criar experiências cada vez melhores.</p><small id="edition">Carregando edição…</small></section>
+    <form id="surveyForm" hidden>
+      <fieldset><legend><b>01</b> O workshop atendeu às suas expectativas?</legend><div class="choices"><label><input type="radio" name="expectation" value="exceeded" required><span>Superou minhas expectativas</span></label><label><input type="radio" name="expectation" value="fully"><span>Atendeu completamente</span></label><label><input type="radio" name="expectation" value="partially"><span>Atendeu parcialmente</span></label><label><input type="radio" name="expectation" value="not_met"><span>Não atendeu</span></label></div><label class="open">Por quê?<textarea name="expectationReason" rows="3" maxlength="2000" placeholder="Conte um pouco mais (opcional)"></textarea></label></fieldset>
+      <fieldset><legend><b>02</b> Antes do workshop, como você avaliava o seu nível de conhecimento sobre café?</legend><div class="choices"><label><input type="radio" name="knowledge" value="none" required><span>Eu não tinha conhecimento sobre o tema</span></label><label><input type="radio" name="knowledge" value="basic"><span>Básico</span></label><label><input type="radio" name="knowledge" value="intermediate"><span>Intermediário</span></label><label><input type="radio" name="knowledge" value="advanced"><span>Avançado</span></label></div></fieldset>
+      <fieldset><legend><b>03</b> O que você achou do conteúdo apresentado?</legend><p>Considere a qualidade das informações, a clareza, a profundidade e a utilidade do conteúdo.</p><label class="open"><textarea name="content" rows="5" minlength="2" maxlength="4000" required placeholder="Escreva sua percepção"></textarea></label></fieldset>
+      <fieldset><legend><b>04</b> Como você avalia a relação entre preço e experiência?</legend><p>Considere o local, café da manhã, conteúdo teórico e prático e degustação.</p><div class="choices"><label><input type="radio" name="valuePerception" value="more_than_expected" required><span>A experiência entregou mais do que eu esperava pelo valor</span></label><label><input type="radio" name="valuePerception" value="adequate"><span>O valor está adequado à experiência</span></label><label><input type="radio" name="valuePerception" value="expected_more"><span>Esperava um pouco mais pelo valor pago</span></label><label><input type="radio" name="valuePerception" value="expected_much_more"><span>Esperava muito mais pelo valor pago</span></label></div><label class="open">O que influenciou sua percepção?<textarea name="valueReason" rows="3" maxlength="2000" placeholder="Resposta opcional"></textarea></label></fieldset>
+      <fieldset><legend><b>05</b> O que poderíamos melhorar no conteúdo, na dinâmica ou na organização?</legend><label class="open"><textarea name="improvements" rows="5" minlength="2" maxlength="4000" required placeholder="Sua sugestão"></textarea></label></fieldset>
+      <fieldset><legend><b>06</b> Que experiência você gostaria de viver em um próximo encontro da RITO?</legend><p>Pode ser um encontro sazonal, aprofundamento do conteúdo, novos métodos de preparo ou qualquer outra ideia.</p><label class="open"><textarea name="nextExperience" rows="5" minlength="2" maxlength="4000" required placeholder="Conte sua ideia"></textarea></label></fieldset>
+      <p class="error" id="surveyError" role="alert"></p><button type="submit">Enviar minha opinião <span>→</span></button><small class="privacy">A pesquisa é anônima. Usamos as respostas apenas para melhorar as experiências da RITO.</small>
+    </form>
+    <section class="success" id="surveySuccess" hidden><span>OBRIGADO ☕️</span><h2>Sua opinião já faz parte dos nossos próximos encontros.</h2><p>Foi muito especial viver essa experiência com você.</p><a href="/eventos/">Conheça a RITO para eventos →</a></section>
+    <section class="unavailable" id="surveyUnavailable" hidden><h2>Pesquisa indisponível.</h2><p>Não encontramos uma edição recente vinculada a este link.</p></section>
+  </main>
+  <footer>RITO — mais que café, um ritual.</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="survey.js?v=1"></script>
+</body>
+</html>

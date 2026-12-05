@@ -20,6 +20,8 @@
   document.querySelector('#success-copy').textContent = 'Recebemos seu pedido de proposta. Vamos olhar os detalhes e entrar em contato pelo e-mail ou WhatsApp que você informou.';
   document.querySelector('#return-link').href = success.source;
 
+  window.RitoAnalytics?.lead(success);
+
   if (typeof window.gtag !== 'function') return;
   const sentKey = 'rito-ads-conversion:' + success.id;
   try {

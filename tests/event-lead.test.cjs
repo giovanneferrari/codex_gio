@@ -30,3 +30,11 @@ test('minimal contact accepts name, phone and email without event details',async
  const data=lead();delete data.city;delete data.eventType;data.people=null;data.source='/eventos/';data.quote=null;
  const api=setup();assert.equal((await api.send(data)).status,200);assert.ok(api.email().text.includes('Pessoas: A combinar'));
 });
+test('qualifying event fields arrive in email for portfolio and proposal',async()=>{
+ for (const source of ['/eventos/','/eventos-proposta/']) {
+  const api=setup(),data={...lead(40),source,eventType:'casamento',date:'2027-02-21'};
+  if(source==='/eventos/') data.quote=null;
+  assert.equal((await api.send(data)).status,200);
+  for(const line of ['Evento: casamento','Data: 2027-02-21','Pessoas: 40']) assert.ok(api.email().text.includes(line));
+ }
+});

@@ -17,15 +17,31 @@
     const quote = selection();
     if (!quote) return;
     requestId = crypto.randomUUID();
+    form.elements.people.value = quote.people;
+    form.elements.people.readOnly = true;
+    form.querySelector('.lead-quote-note').hidden = false;
     estimate.hidden = true;
     estimate.textContent = `Sua simulação · 2 horas de serviço\n${quote.people} pessoas · ${quote.people * quote.drinks} bebidas · ${quote.cookies ? quote.people : 0} cookies\nTotal estimado: ${document.querySelector('#price-total').textContent}\nPara alterar as quantidades, ajuste a calculadora acima.`;
   }
   document.querySelector('.pricing-controls')?.addEventListener('input', refreshEstimate);
   document.querySelector('.pricing-controls')?.addEventListener('change', refreshEstimate);
+  const dateInput = form.elements.date;
+  const today = new Date();
+  dateInput.min = [today.getFullYear(), String(today.getMonth()+1).padStart(2,'0'), String(today.getDate()).padStart(2,'0')].join('-');
+  form.elements.dateUnknown.addEventListener('change', () => {
+    const unknown = form.elements.dateUnknown.checked;
+    dateInput.disabled = unknown;
+    dateInput.required = !unknown;
+    if (unknown) dateInput.value = '';
+  });
+  let formStarted = false;
+  form.addEventListener('input', () => {
+    if (!formStarted) { window.RitoAnalytics?.track('lead_form_start', {form_id:'event-lead'}); formStarted = true; }
+  });
   refreshEstimate();
   function payload() {
     const data = Object.fromEntries(new FormData(form));
-    return {...data, people: selection()?.people ?? null, quote: selection(), source: location.pathname, requestId, startedAt};
+    return {...data, people: selection()?.people ?? Number(data.people), date: form.elements.dateUnknown.checked ? '' : data.date, quote: selection(), source: location.pathname, requestId, startedAt};
   }
   function updateWhatsApp() {
     const d = payload();
@@ -39,18 +55,22 @@
     if (busy || !form.reportValidity()) return;
     const endpoint = window.RITO_LEADS?.endpoint;
     if (!endpoint) {
+      window.RitoAnalytics?.track('lead_form_error', {form_id:'event-lead', error_type:'unconfigured'});
       status.textContent = 'O envio por e-mail está em preparação. Continue pelo WhatsApp com as informações que você preencheu.';
       updateWhatsApp();
       return;
     }
+    window.RitoAnalytics?.track('lead_form_attempt', {form_id:'event-lead'});
     busy = true; button.disabled = true; button.textContent = 'Enviando seu pedido…'; status.textContent = '';
     try {
       const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload()), signal:AbortSignal.timeout(20000)});
       const result = await response.json();
       if (!response.ok || result.ok !== true || !result.id) throw new Error('Submission failed');
+      window.RitoAnalytics?.formConfirmed?.();
       try { sessionStorage.setItem('rito-lead-success', JSON.stringify({id:result.id, at:Date.now(), source:location.pathname})); } catch (_) {}
       location.assign('/obrigado/');
     } catch (_) {
+      window.RitoAnalytics?.track('lead_form_error', {form_id:'event-lead', error_type:'submission_failed'});
       status.textContent = 'Não conseguimos confirmar o envio. Seus dados continuam aqui: tente novamente ou envie pelo WhatsApp.';
       updateWhatsApp();
     } finally { busy = false; button.disabled = false; button.textContent = 'Quero receber um contato'; }

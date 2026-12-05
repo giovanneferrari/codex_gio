@@ -1,0 +1,41 @@
+/* Overrides for touch screens: preserve the editorial layout and desktop. */
+@media(max-width:700px){
+ html{scroll-padding-top:130px}
+ .nav{height:auto;min-height:112px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 5%}
+ .nav>.logo{grid-column:1;grid-row:1;min-height:44px;display:flex;align-items:center}
+ .nav>.pill{grid-column:2;grid-row:1;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;padding:10px 16px}
+ .nav nav{grid-row:2;grid-column:1/-1;justify-content:center;gap:16px;font-size:14px}
+ .nav nav a,.nav nav a:last-child{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 4px}
+ .brand-intro{padding-top:120px}
+ .section-top{font-size:11px;letter-spacing:.06em;line-height:1.5;flex-wrap:wrap}
+ .brand-copy .eyebrow{font-size:12px;line-height:1.5}
+ .brand-copy>p,.brand-copy .brand-lead,.drink-copy p,.occasion-description{font-size:16px;line-height:1.65}
+ .drink-options{max-width:100%;gap:4px 14px}
+ .drink-options button{font-size:14px;min-height:44px;padding:8px 4px}
+ .drink-prev,.drink-next,.gallery-toolbar button,.photo-dialog-footer button,.photo-close{min-width:44px;min-height:44px;touch-action:manipulation}
+ .gallery-toolbar{flex-wrap:wrap;gap:12px;font-size:12px}
+ .gallery-toolbar>span{max-width:none;width:100%}
+ .gallery-toolbar>div{width:100%;justify-content:space-between;gap:8px}
+ .gallery-toolbar button{font-size:14px;padding:10px 14px}
+ .photo-dialog{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+ .photo-dialog-footer{gap:10px}
+ .photo-caption{font-size:14px;line-height:1.5}
+ .occasion-tabs button,.bubble-reset{font-size:13px;min-height:44px;padding:8px}
+ .contact h2{font-size:clamp(35px,9vw,54px);overflow-wrap:normal}
+ .lead-layout{margin-top:28px;gap:24px}
+ .lead-fields{grid-template-columns:1fr}
+ .lead-form input,.lead-form select{min-height:48px;font-size:16px;scroll-margin-top:140px}
+ .lead-form label{font-size:15px}
+ .lead-date-flex{min-height:44px}
+ .lead-date-flex input{min-height:22px;width:22px;height:22px;flex-shrink:0}
+ .lead-submit,.lead-whatsapp{min-height:54px;font-size:17px;touch-action:manipulation}
+ .pricing-controls .pricing-note,.pricing-controls>#volume-note{font-size:13px;line-height:1.5}
+ .pricing-controls>.pricing-note:last-of-type{font-size:13px}
+ .pricing-controls .people-exact input{font-size:16px;min-height:44px}
+ .drink-quantity label>span{min-height:44px;display:flex;align-items:center;justify-content:center}
+ .mobile-card-next,.mobile-card-edit,.pricing-quote{min-height:48px;font-size:16px}
+ .contact-icon-link{min-height:48px}
+ .contact-icon-link small{font-size:13px}
+ .back-to-top{min-width:44px;min-height:44px;margin-bottom:env(safe-area-inset-bottom)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lead-whatsapp,.lead-submit{transition:none}}

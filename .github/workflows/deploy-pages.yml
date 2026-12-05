@@ -48,7 +48,7 @@ jobs:
           cp -R eventos _site/eventos
           cp -R eventos-proposta _site/eventos-proposta
           # V3 real compartilha o app atual dentro da plataforma; a demonstração fica em /plataforma/v3/demo/.
-          node --test tests/lead-form.test.cjs tests/site-analytics.test.cjs tests/lead-conversion.test.cjs tests/event-lead.test.cjs tests/commercial-events.test.cjs tests/prepaid-events.test.cjs tests/parallel-operations.test.cjs tests/commercial-model.test.cjs tests/v3-live.test.cjs tests/v3-preview.test.cjs tests/workshop-survey.test.cjs tests/workshop-feedback-admin.test.cjs tests/workshop-financial-sync.test.cjs preview-pedidos/resumo-model.test.cjs
+          node --test tests/meta-pixel.test.cjs tests/lead-form.test.cjs tests/site-analytics.test.cjs tests/lead-conversion.test.cjs tests/event-lead.test.cjs tests/commercial-events.test.cjs tests/prepaid-events.test.cjs tests/parallel-operations.test.cjs tests/commercial-model.test.cjs tests/v3-live.test.cjs tests/v3-preview.test.cjs tests/workshop-survey.test.cjs tests/workshop-feedback-admin.test.cjs tests/workshop-financial-sync.test.cjs preview-pedidos/resumo-model.test.cjs
           node v3/build.cjs _site/plataforma/v3
 
       - name: Enviar os arquivos

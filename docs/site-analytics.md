@@ -53,3 +53,19 @@ mobile.css aplica controles de toque de pelo menos 44px, menu em duas linhas, ca
 Eventos adicionais: scroll_depth (25/50/75/90%, uma vez por carregamento), engagement_milestone (15/30/60/120 segundos ativos com aba visível e foco), lead_field_focus, lead_field_complete, lead_validation_error, lead_form_exit, gallery_swipe, clients_swipe, drink_swipe. A saída do formulário é um sinal de partida da página após interação, não abandono definitivo; pagehide não é garantido em todos os navegadores. Swipes dependem dos eventos de ponteiro e podem não capturar todo gesto nativo após pointercancel. Autoplay não dispara eventos de swipe.
 
 Novos parâmetros: field_id, exit_reason, scroll_percent e active_seconds, enviados como categorias curtas, sem conteúdo digitado. Focar em campos não envia valores. Para analisar abandono, montar exploração de funil: contato visto (section_view, section_id=contato) → lead_form_start → lead_form_attempt → generate_lead, segmentando por categoria do dispositivo e origem/mídia. Comparar whatsapp_click como caminho alternativo; não somar automaticamente cliques e leads como pessoas únicas. Não transformar todos os eventos de interação em eventos principais.
+
+## Pixel Meta implementado
+
+Pixel: 1166930612487727. Arquivo canônico eventos-proposta/meta-pixel.js replicado para eventos/. A página obrigado carrega /eventos/meta-pixel.js. Não adicionar o mesmo Pixel via GTM ou outra integração. autoConfig está desligado no código; manter Eventos automáticos e Correspondência avançada automática desligados na interface Meta. Não coleta manualmente os valores do formulário. A biblioteca Meta continua coletando seus metadados padrão de navegação/cookies.
+
+- PageView: uma vez por carregamento nas três páginas públicas.
+- WhatsAppClick (customizado): cada clique em WhatsApp. Não comprova que a mensagem foi enviada.
+- FormProgress (customizado): uma vez por caminho/aba quando nome, e-mail e telefone têm valores válidos. Não envia esses valores. Dados válidos no navegador não equivalem a lead qualificado comercialmente.
+- HighIntent (customizado): primeiro clique no WhatsApp OU os três campos de contato válidos, uma vez por caminho/aba. Sinal intermediário para testar otimização com mais volume; não representa fechamento nem lead enviado.
+- Lead (padrão): apenas com marcador válido da resposta do servidor na página de agradecimento, com deduplicação local por ID e eventID estável. Acesso direto ou refresh não cria outro Lead; não dispara no clique do formulário. Não depende do GA4 nem do Google Ads.
+
+API de Conversões não instalada nesta etapa. eventID prepara uma chave estável para integração futura, mas não substitui a proteção local contra reenvio de eventos do navegador. SessionStorage indisponível impede eventos que exigem deduplicação. Enfileiramento fbq não é garantia de entrega. Bloqueadores e restrições de navegadores podem impedir a coleta.
+
+Após publicar, em Testar eventos no Gerenciador de Eventos, abrir /eventos/, validar PageView, clicar WhatsApp e validar WhatsAppClick + HighIntent, preencher contatos e validar FormProgress, enviar e validar Lead. Recarregar /obrigado/ deve gerar apenas PageView, sem novo Lead. Para testar novamente HighIntent na mesma aba/caminho, iniciar nova sessão de navegação privada; abrir nova aba pode copiar SessionStorage da aba de origem.
+
+Para otimizar pela intenção intermediária, criar uma conversão personalizada do evento HighIntent e selecionar essa conversão na campanha com destino site. O evento precisa estar recebido e a fonte de dados vinculada à conta de anúncios correta. Não criar conversão por toda visita à /obrigado/, pois a URL pode ser acessada diretamente. Comparar custo por HighIntent, custo por Lead, contatos reais e propostas. Evitar otimizar para qualquer clique/rolagem: aumentar volume do sinal não garante qualidade comercial nem resolve sozinho limitações de orçamento.

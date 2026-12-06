@@ -3,6 +3,8 @@ const STAGES={new:'Contato realizado',assessment:'Retorno recebido',proposal:'Pr
 const PIPELINE=['new','assessment','proposal','confirmed','completed'];
 let rows=[],mode='establishments',eventLayout='board',editingId=null,selectedId=null;
 const host=$('#comercial');if(!host)return;
+const headingActions=host.querySelector('.crm-heading-actions'),newCommercialButton=$('#newProspectBtn');
+if(!$('#importProspectsBtn')){const importButton=document.createElement('button');importButton.type='button';importButton.id='importProspectsBtn';importButton.className='secondary crm-import-button';importButton.textContent='⇧ Importar planilha';headingActions.insertBefore(importButton,newCommercialButton)}
 
 const switcher=document.createElement('div');switcher.className='crm-front-switch';switcher.innerHTML='<button type="button" class="active" data-crm-front="establishments"><span>Estabelecimentos</span><small>Parcerias e clientes recorrentes</small><b id="crmEstablishmentCount">0</b></button><button type="button" data-crm-front="events"><span>Eventos pontuais</span><small>Demandas com data e entrega definida</small><b id="crmEventCount">0</b></button>';
 host.querySelector('.section-heading').after(switcher);

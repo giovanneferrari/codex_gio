@@ -22,6 +22,8 @@ test('first form interaction starts OpenAI checkout only once',()=>{
   assert.equal(b.openAiEvents[0][0],'measure');
   assert.equal(b.openAiEvents[0][1],'checkout_started');
   assert.equal(b.openAiEvents[0][2].type,'contents');
+  assert.equal(b.openAiEvents[0][2].contents.length,1);
+  assert.equal(b.openAiEvents[0][2].contents[0].id,'event_quote');
 });
 test('portfolio sends occasion, date and estimated people to backend',async()=>{
   const b=setup();await b.listeners.submit({preventDefault(){}});

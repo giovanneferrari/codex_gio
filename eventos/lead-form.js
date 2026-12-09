@@ -59,7 +59,10 @@
   form.addEventListener('input', () => {
     if (!formStarted) {
       window.RitoAnalytics?.track('lead_form_start', {form_id:'event-lead'});
-      window.oaiq?.('measure', 'checkout_started', {type:'contents'});
+      window.oaiq?.('measure', 'checkout_started', {
+        type:'contents',
+        contents:[{id:'event_quote'}]
+      });
       formStarted = true;
     }
   });

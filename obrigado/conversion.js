@@ -23,6 +23,20 @@
   window.RitoMeta?.lead(success);
   window.RitoAnalytics?.lead(success);
 
+  const openAiSentKey = 'rito-openai-lead:' + success.id;
+  if (typeof window.oaiq === 'function') {
+    try {
+      if (!sessionStorage.getItem(openAiSentKey)) {
+        sessionStorage.setItem(openAiSentKey, 'queued');
+        try {
+          window.oaiq('measure', 'lead_created', {type:'customer_action'});
+        } catch (_) {
+          sessionStorage.removeItem(openAiSentKey);
+        }
+      }
+    } catch (_) {}
+  }
+
   if (typeof window.gtag !== 'function') return;
   const sentKey = 'rito-ads-conversion:' + success.id;
   try {

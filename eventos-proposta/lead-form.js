@@ -1,6 +1,27 @@
 (() => {
   const form = document.querySelector('#event-lead');
   if (!form) return;
+  const phone = form.elements.phone;
+  function digitsOnly() {
+    const cursor = phone.selectionStart;
+    const next = phone.value.replace(/\D/g,'').slice(0,15);
+    if (next === phone.value) return;
+    const position = phone.value.slice(0,cursor ?? phone.value.length).replace(/\D/g,'').length;
+    phone.value = next;
+    if (cursor !== null) phone.setSelectionRange(Math.min(position,next.length),Math.min(position,next.length));
+  }
+  phone.addEventListener('input',digitsOnly);
+  phone.addEventListener('paste',event => {
+    const text = event.clipboardData?.getData('text');
+    if (typeof text !== 'string') return;
+    event.preventDefault();
+    const start = phone.selectionStart ?? phone.value.length;
+    const end = phone.selectionEnd ?? start;
+    const digits = text.replace(/\D/g,'');
+    const available = 15 - (phone.value.length - (end-start));
+    phone.setRangeText(digits.slice(0,Math.max(0,available)),start,end,'end');
+    phone.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   const status = form.querySelector('.lead-status');
   const button = form.querySelector('[type="submit"]');
   const whatsapp = document.querySelector('.lead-whatsapp');
@@ -36,7 +57,11 @@
   });
   let formStarted = false;
   form.addEventListener('input', () => {
-    if (!formStarted) { window.RitoAnalytics?.track('lead_form_start', {form_id:'event-lead'}); formStarted = true; }
+    if (!formStarted) {
+      window.RitoAnalytics?.track('lead_form_start', {form_id:'event-lead'});
+      window.oaiq?.('measure', 'checkout_started', {type:'contents'});
+      formStarted = true;
+    }
   });
   refreshEstimate();
   function payload() {

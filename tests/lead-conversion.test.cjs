@@ -7,7 +7,7 @@ const id = '4d452bf0-95c2-47af-8223-89c807a77b14';
 const valid = () => ({id, at:Date.now(), source:'/eventos/'});
 function browser(marker, options = {}) {
   const items = new Map(marker === undefined ? [] : [['rito-lead-success', JSON.stringify(marker)]]);
-  const calls = [], nodes = {};
+  const calls = [], openAiCalls = [], nodes = {};
   const context = {
     sessionStorage: {
       getItem:key => { if (options.readFails) throw Error('blocked'); return items.get(key) ?? null; },
@@ -15,15 +15,22 @@ function browser(marker, options = {}) {
       removeItem:key => items.delete(key)
     },
     document:{querySelector:selector => nodes[selector] ||= {}},
-    window:{gtag:options.noTag ? undefined : (...args) => calls.push(args)}
+    window:{
+      gtag:options.noTag ? undefined : (...args) => calls.push(args),
+      oaiq:options.noOpenAiTag ? undefined : (...args) => openAiCalls.push(args)
+    }
   };
-  return {items,calls,nodes,context,run:()=>vm.runInNewContext(code,context)};
+  return {items,calls,openAiCalls,nodes,context,run:()=>vm.runInNewContext(code,context)};
 }
 test('confirmed lead queues the specified conversion with unique ID and no personal data',()=>{
   const b=browser(valid());b.run();assert.equal(b.calls.length,1);
   const [type,name,params]=b.calls[0];assert.equal(type,'event');assert.equal(name,'conversion');
   assert.equal(params.send_to,'AW-18586754751/LkwMCKCCq7wdEL-97Z5F');assert.equal(params.transaction_id,id);
   assert.deepEqual(Object.keys(params).sort(),['send_to','transaction_id']);
+  assert.equal(b.openAiCalls.length,1);
+  assert.equal(b.openAiCalls[0][0],'measure');
+  assert.equal(b.openAiCalls[0][1],'lead_created');
+  assert.equal(b.openAiCalls[0][2].type,'customer_action');
   assert.equal(b.nodes['#return-link'].href,'/eventos/');
 });
 test('reload/reexecution does not queue again; acknowledgement stays visible',()=>{
@@ -52,4 +59,12 @@ test('synchronous tag failure releases reservation for retry',()=>{
 });
 test('proposal source shares the same guarded conversion',()=>{
   const b=browser({...valid(),source:'/eventos-proposta/'});b.run();assert.equal(b.calls.length,1);assert.equal(b.nodes['#return-link'].href,'/eventos-proposta/');
+});
+test('OpenAI lead waits for its tag and is deduplicated by submission ID',()=>{
+  const b=browser(valid(),{noOpenAiTag:true});b.run();assert.equal(b.openAiCalls.length,0);
+  b.context.window.oaiq=(...args)=>b.openAiCalls.push(args);b.run();b.run();
+  assert.equal(b.openAiCalls.length,1);
+  assert.equal(b.openAiCalls[0][0],'measure');
+  assert.equal(b.openAiCalls[0][1],'lead_created');
+  assert.equal(b.openAiCalls[0][2].type,'customer_action');
 });

@@ -26,3 +26,10 @@ test('OpenAI pixel stays outside the administrative platform', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.doesNotMatch(html, /bzrcdn\.openai\.com|YHrjj5orvqsF5Bi99YoiTH/);
 });
+
+test('thank-you page loads the conversion version that contains OpenAI lead tracking', () => {
+  const html = fs.readFileSync(path.join(root, 'obrigado/index.html'), 'utf8');
+  const conversion = fs.readFileSync(path.join(root, 'obrigado/conversion.js'), 'utf8');
+  assert.match(html, /conversion\.js\?v=4/);
+  assert.match(conversion, /oaiq\('measure', 'lead_created'/);
+});

@@ -1,0 +1,2 @@
+.crm-export-button{white-space:nowrap}
+@media(max-width:760px){.crm-heading-actions>.crm-export-button{flex:1 1 100%;order:2}.crm-heading-actions>.crm-import-button,.crm-heading-actions>#newProspectBtn{order:3}}

@@ -2,6 +2,7 @@
 const STAGES={new:'Contato realizado',assessment:'Retorno recebido',proposal:'Proposta enviada',confirmed:'Proposta fechada',completed:'Formalização',lost:'Não aprovado',cancelled:'Cancelado'};
 const PIPELINE=['new','assessment','proposal','confirmed','completed'];
 let rows=[],mode='establishments',eventLayout='board',editingId=null,selectedId=null;
+window.RitoCommercialEvents={getRows:()=>rows.map(item=>({...item}))};
 const host=$('#comercial');if(!host)return;
 const headingActions=host.querySelector('.crm-heading-actions'),newCommercialButton=$('#newProspectBtn');
 if(!$('#importProspectsBtn')){const importButton=document.createElement('button');importButton.type='button';importButton.id='importProspectsBtn';importButton.className='secondary crm-import-button';importButton.textContent='⇧ Importar planilha';headingActions.insertBefore(importButton,newCommercialButton)}

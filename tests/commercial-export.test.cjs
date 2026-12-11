@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const js=fs.readFileSync('commercial-export.js','utf8'),events=fs.readFileSync('commercial-events.js','utf8'),html=fs.readFileSync('index.html','utf8'),workflow=fs.readFileSync('.github/workflows/deploy-pages.yml','utf8');
+test('pipeline oferece exportação própria para análise no ChatGPT',()=>{assert.match(js,/Exportar pipeline/);assert.match(html,/commercial-export\.js/);assert.match(html,/commercial-export\.css/)});
+test('exportação reúne estabelecimentos e eventos pontuais',()=>{assert.match(js,/Estabelecimento/);assert.match(js,/Evento pontual/);assert.match(events,/RitoCommercialEvents/);assert.match(js,/RitoCommercialEvents\?\.getRows/)});
+test('arquivo explicita o que já foi abordado e o contexto comercial',()=>{for(const field of ['foi_abordado','etapa','telefone_ou_email','proxima_acao','data_da_proxima_acao','observacoes'])assert.match(js,new RegExp(field));assert.match(js,/item\.stage==='mapped'\?'Não':'Sim'/)});
+test('CSV protege fórmulas e usa nome datado',()=>{assert.match(js,/\^\[=\+\\-@\]/);assert.match(js,/pipeline-comercial-\$\{localDate\(new Date\(\)\)\}\.csv/);assert.match(js,/text\/csv;charset=utf-8/)});
+test('arquivos de exportação são publicados e testados',()=>{assert.match(workflow,/commercial-export\.js commercial-export\.css/);assert.match(workflow,/tests\/commercial-export\.test\.cjs/)});

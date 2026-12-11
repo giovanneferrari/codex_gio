@@ -2,7 +2,10 @@
 const host=$('#comercial');if(!host)return;
 const actions=host.querySelector('.crm-heading-actions'),importButton=$('#importProspectsBtn'),newButton=$('#newProspectBtn');
 const button=document.createElement('button');button.type='button';button.id='exportCommercialPipeline';button.className='secondary crm-export-button';button.textContent='↓ Exportar pipeline';
-actions.insertBefore(button,importButton||newButton);
+const sheetMenu=document.createElement('details');sheetMenu.className='crm-sheet-menu';sheetMenu.innerHTML='<summary aria-label="Abrir opções de planilha">↕ Planilhas <span aria-hidden="true">⌄</span></summary><div class="crm-sheet-menu-options"></div>';
+actions.insertBefore(sheetMenu,newButton);const sheetOptions=sheetMenu.querySelector('.crm-sheet-menu-options');
+if(importButton){importButton.textContent='↑ Importar planilha';importButton.className='crm-sheet-menu-item';sheetOptions.appendChild(importButton)}
+button.className='crm-sheet-menu-item';sheetOptions.appendChild(button);
 
 const prospectStages={mapped:'Mapeado',contacted:'Contatado',replied:'Respondeu',visit:'Visita agendada',proposal:'Proposta enviada',confirmed:'Evento confirmado',client:'Cliente',paused:'Retomar depois',lost:'Descartado'};
 const eventStages={new:'Contato realizado',assessment:'Retorno recebido',proposal:'Proposta enviada',confirmed:'Proposta fechada',completed:'Formalização',lost:'Não aprovado',cancelled:'Cancelado'};
@@ -30,5 +33,8 @@ function exportPipeline(){
  toast(`${rows.length} oportunidades exportadas para análise.`);
 }
 button.onclick=exportPipeline;
+sheetOptions.addEventListener('click',event=>{if(event.target.closest('button'))sheetMenu.open=false});
+document.addEventListener('click',event=>{if(sheetMenu.open&&!sheetMenu.contains(event.target))sheetMenu.open=false});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')sheetMenu.open=false});
 window.RitoCommercialExport={buildRows:()=>[...prospects(),...events()],columns,csvCell};
 })();

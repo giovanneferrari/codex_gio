@@ -3,3 +3,8 @@ verify_jwt = false
 
 [functions.event-lead]
 verify_jwt = false
+
+# A descoberta OAuth precisa chegar à função sem JWT. A própria função valida
+# o token OAuth em todas as operações com @supabase/server.
+[functions.commercial-ai-mcp]
+verify_jwt = false

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Autorizar Diretor Comercial IA · Rito Café</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">RITO CAFÉ</p>
+    <h1>Diretor Comercial IA</h1>
+    <p id="status">Validando a solicitação segura…</p>
+
+    <form id="login" hidden>
+      <p>Entre com a identidade exclusiva da integração para continuar.</p>
+      <label>E-mail<input id="email" type="email" value="comercial.ia@ritocafe.shop" readonly></label>
+      <label>Senha<input id="password" type="password" required autocomplete="current-password"></label>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <section id="consent" hidden>
+      <p><strong id="client">ChatGPT</strong> solicita acesso ao módulo Comercial.</p>
+      <ul>
+        <li>Consultar e atualizar prospects e oportunidades de eventos</li>
+        <li>Registrar interações e próximas ações</li>
+        <li>Consultar a agenda comercial sem dados financeiros</li>
+      </ul>
+      <p class="blocked">Não permite exclusões, pedidos, estoque, financeiro, usuários ou criação de agenda.</p>
+      <div class="actions">
+        <button id="deny" class="secondary" type="button">Negar</button>
+        <button id="approve" type="button">Autorizar</button>
+      </div>
+    </section>
+    <p id="error" class="error" role="alert"></p>
+  </main>
+  <script src="./consent.js"></script>
+</body>
+</html>

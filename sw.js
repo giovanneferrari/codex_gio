@@ -1,5 +1,5 @@
-const CACHE_NAME='rito-plataforma-shell-v57';
-const APP_SHELL=['./','./index.html','./styles.css?v=commercial-ai-1','./app.js?v=commercial-ai-1','./manifest.webmanifest?v=5','./assets/rito-logo-transparent.png?v=1','./assets/rito-monograma.png','./assets/icons/favicon-32.png?v=5','./assets/icons/favicon-64.png?v=5','./assets/icons/icon-192.png?v=5','./assets/icons/icon-512.png?v=5','./assets/icons/apple-touch-icon.png?v=5'];
+const CACHE_NAME='rito-plataforma-shell-v58';
+const APP_SHELL=['./','./index.html','./styles.css?v=commercial-ai-1','./financial-model.js?v=1-sem-aporte-no-resultado','./app.js?v=financeiro-sem-aporte-1','./manifest.webmanifest?v=5','./assets/rito-logo-transparent.png?v=1','./assets/rito-monograma.png','./assets/icons/favicon-32.png?v=5','./assets/icons/favicon-64.png?v=5','./assets/icons/icon-192.png?v=5','./assets/icons/icon-512.png?v=5','./assets/icons/apple-touch-icon.png?v=5'];
 
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)));
